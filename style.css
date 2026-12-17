@@ -1032,3 +1032,33 @@ button { background: none; border: none; padding: 0; cursor: pointer; font: inhe
 img {
   -webkit-user-drag: none;
 }
+/* ═══ TYPOGRAPHY UNIFY (메뉴 톤으로 통일) — 이 블록만 지우면 원래대로 ═══ */
+body { -webkit-font-smoothing: antialiased; font-weight: 400; }
+
+/* 제목류: 대문자 · 넓은 자간 · 보통 굵기 */
+.proj-entry-name,
+.archive-name-top,
+.archive-label .al-name,
+.pv-title,
+.inquiry-panel h3 {
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.proj-entry-name { font-size: 16px; }
+
+/* 설명 · 메타 정보 */
+.proj-entry-meta { font-size: 14px; font-weight: 400; letter-spacing: 0.04em; }
+.c-label { letter-spacing: 0.1em; }
+.c-val   { font-weight: 400; letter-spacing: 0.04em; }
+
+/* 버튼 */
+.slide-label-box,
+.inquiry-chip,
+.inquiry-submit { font-weight: 400; letter-spacing: 0.12em; }
+
+/* 모바일 */
+.m-nav a,
+.m-home-menu-label,
+.proj-mobile-title,
+.m-logo { font-weight: 400; }
