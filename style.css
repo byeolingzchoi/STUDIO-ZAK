@@ -144,7 +144,7 @@ button { background: none; border: none; padding: 0; cursor: pointer; font: inhe
 /* ── LEFT NAV ── */
 .nav-left {
   position: fixed;
-  bottom: 60px; left: 32px;
+  bottom: 60px; left: 90px;
   display: flex; flex-direction: column;
   gap: 0; z-index: 100;
 }
