@@ -39,7 +39,18 @@ function renderProjectList(type) {
     const meta = [p.cat, p.size, p.year].filter(Boolean).join(' · ');
 
     const sliderHTML = imgs.length > 0 ? buildSliderHTML(p, imgs, entryId, sliderId) : placeholderSVG(i);
-
+    // 우측 정보 표
+    const dash = v => (v === undefined || v === null || v === '') ? '—' : v;
+    const specRows = [
+      ['Title',    p.name],
+      ['Location', p.location],
+      ['Type',     p.cat],
+      [p.type === 'furniture' ? 'Size' : 'Area', p.size],
+      ['Client',   p.client],
+      ['Year',     p.year],
+    ].map(([k, v]) =>
+      `<div class="proj-spec-row"><span class="proj-spec-k">${k}</span><span class="proj-spec-v">${dash(v)}</span></div>`
+    ).join('');
     const div = document.createElement('div');
     div.className = 'proj-entry';
     div.id = entryId;
@@ -54,11 +65,9 @@ function renderProjectList(type) {
         ${sliderHTML}
       </div>
       <div class="proj-entry-info">
-        <div class="proj-entry-name">${p.name}</div>
-        <div class="proj-entry-meta">${[p.cat, p.size, p.year].filter(Boolean).join('<br>')}</div>
+            <div class="proj-entry-info">
+        <div class="proj-spec">${specRows}</div>
       </div>`;
-    container.appendChild(div);
-  });
   initScrollEffect();
 }
 
