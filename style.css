@@ -1062,3 +1062,32 @@ body { -webkit-font-smoothing: antialiased; font-weight: 400; }
 .m-home-menu-label,
 .proj-mobile-title,
 .m-logo { font-weight: 400; }
+/* ═══ PROJECT SPEC TABLE — 이 블록을 지우면 원래대로 ═══ */
+.proj-entry-info { display: flex; }
+.proj-spec {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(44px, 1fr));
+  border-bottom: 1px solid var(--black);
+}
+.proj-spec-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 16px;
+  align-items: start;
+  padding-top: 12px;
+  border-top: 1px solid var(--black);
+}
+.proj-spec-k { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); }
+.proj-spec-v { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
+
+@media (min-width: 801px) {
+  .proj-entry { align-items: stretch; padding-right: 48px; }
+  .proj-entry-info { flex: 0 0 clamp(240px, 22vw, 340px); }
+
+  /* 열었을 때: 이미지는 줄이고 오른쪽에 표 */
+  .proj-entry.expanded { flex-direction: row; gap: 48px; }
+  .proj-entry.expanded .proj-entry-img { width: auto; flex: 1 1 0; min-width: 0; max-width: 1000px; }
+  .proj-entry.expanded .proj-entry-info { display: flex; }
+  .proj-detail-name, .proj-detail-meta { display: none; }
+}
